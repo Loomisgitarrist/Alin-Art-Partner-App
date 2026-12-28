@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alin Art — Plan, Aufgaben und Produktionspartner</title>
+<meta name="theme-color" content="#8a6d3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alin Art">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <style>
   :root{--bg:#faf7f0;--card:#fffdf8;--ink:#1a1611;--muted:#6d6558;--gold:#8a6d3b;--line:rgba(138,109,59,.28)}
   *{box-sizing:border-box}
@@ -387,5 +393,6 @@ document.querySelectorAll('#tabs button').forEach(b=>{
 });
 drawGrid();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
