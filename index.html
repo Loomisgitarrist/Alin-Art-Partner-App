@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alin Art — Produktionspartner Berlin</title>
+<style>
+  :root{--bg:#faf7f0;--card:#fffdf8;--ink:#1a1611;--muted:#6d6558;--gold:#8a6d3b;--line:rgba(138,109,59,.28)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+  header{padding:26px 22px 16px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font-size:1.5rem;letter-spacing:.01em}
+  header p{margin:0;color:var(--muted);font-size:.92rem}
+  
+  @media (max-width:760px){.wrap{grid-template-columns:1fr}}
+  nav{border-right:1px solid var(--line);padding:12px 10px;overflow:auto}
+  @media (max-width:760px){nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto}}
+  nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+  @media (max-width:760px){nav button{white-space:nowrap;width:auto}}
+  nav button:hover{background:rgba(138,109,59,.08)}
+  nav button.active{background:rgba(138,109,59,.16);font-weight:700}
+  nav button .n{color:var(--gold);font-size:.8rem;margin-right:7px}
+  main{padding:22px 26px 60px;max-width:900px}
+  h2{margin:0 0 2px;font-size:1.45rem}
+  .sell{color:var(--gold);font-size:1rem;margin:0 0 16px}
+  h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:26px 0 8px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  .price{white-space:nowrap;font-weight:700}
+  a{color:var(--gold)}
+  .rec{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(138,109,59,.07);font-size:.95rem}
+  .note{margin-top:8px;color:var(--muted);font-size:.86rem}
+
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,22,17,.10)}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#efe7d8}
+  .card .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .num{font-family:var(--serif);font-size:.8rem;color:var(--gold)}
+  .card h4{margin:0;font-size:1.02rem;line-height:1.25}
+  .card .p{margin-top:auto;font-weight:800;font-size:1.02rem;color:#15100a}
+  .detail{display:none;padding:22px 26px 60px;max-width:960px}
+  .back{display:inline-block;margin-bottom:14px;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font:inherit;cursor:pointer}
+  .hero-sm{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}
+  .hero-sm img{width:150px;border-radius:10px;aspect-ratio:4/5;object-fit:cover}
+  @media (max-width:600px){.hero-sm{flex-direction:column}.hero-sm img{width:100%;max-width:220px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Produktionspartner Berlin</h1>
+  <p>Alin Art — was wir wo machen lassen und was es kostet · Stand 28.12.2026 · Preise wie veröffentlicht, inkl. MwSt. sofern nicht anders vermerkt</p>
+</header>
+<div id="grid" class="grid"></div>
+<div id="detail" class="detail"></div>
+<script>
+const DATA = [
+ {id:1,t:"T-Shirts & Hoodies",sell:"Verkauf ab 39 €",
+  rows:[
+   ["TextilTrust — textiltrust.com/preise","Berlin","1","1–10 St. 11,50 €/St. · 11–25 St. 10,50 € · 26–50 St. 10,00 €","DTF Shirt + Print"],
+   ["T-Shirt-Druck-Berlin — t-shirt-druck-berlin.com","Berlin","1","ab 10 St. 12,97 € · ab 20 St. 11,78 €","DTF 11×11 cm"],
+   ["Tegrafo — textildruck.berlin","Prenzlauer Berg","1","ab 15,50 € inkl. Druck",""],
+   ["Cotton — cotton.de/preisrechner · 030 530 239 80","Berlin","10","Siebdruck-Rechner","Tel. anfragen"],
+   ["Kaltes Kreuz — kalteskreuz.de","Berlin","10","~6,95 € Druck bei 20","Siebdruck, Anfrage"],
+   ["Kopieren + Drucken — Kirchstr. 21","Moabit","1","Direktdruck klein 13 € / mittel 18 € / groß 23 € · + Shirt 9 €","unser Nachbar"]
+  ],
+  rec:"TextilTrust: 11,50 €/St. ab 1 Stück → Marge bei 39 € Verkauf rund 27 €. Ab 20 Stück Siebdruck bei Kaltes Kreuz prüfen.",
+  note:"T-Shirt-Einkauf ist ungefähr 11–13 €; bei den ab-Preisen bleiben 25–28 € pro Shirt."},
+
+ {id:2,t:"Tassen & Becher",sell:"Verkauf ab 24 €",
+  rows:[
+   ["DRUCK+FOLIE — shop.druckundfolie.com · 030 26306354","Berlin","1","4,90 €","billigster"],
+   ["dbusiness — Christian-Henkel-Str. 5 · 030 4211995","Berlin","1","9,50 € ab 1 · 8,00 € ab 10 · 6,50 € ab 100","Abholung"],
+   ["Druck und Stick Berlin — Brunowstr. 5","Berlin","1","ab 10 €",""],
+   ["Sprintout / FlixPrint — Grunewaldstr. 18","Schöneberg","1","12,90 €/St. · 10 St. 111 € · 50 St. 445 €","Sofortservice im Laden"],
+   ["PRINTHAUS Kreuzberg — Mehringdamm 64","Kreuzberg","1","auf Anfrage",""],
+   ["drucksaal.de · druckdichdrauf.de","online","1","ab 6,95 € / 6,90 €",""]
+  ],
+  rec:"DRUCK+FOLIE zu 4,90 € — bei 24 € Verkauf fast 20 € Marge pro Tasse."},
+
+ {id:3,t:"Glückwunschkarten",sell:"Verkauf ab 7 €",
+  rows:[
+   ["Copyhouse — copyhouse.de","Berlin","24","A6: 24 St. 20 € (4/0) · 30 € (4/4) · 48 St. 30–40 €","same/next day"],
+   ["Heenemann — heenemann-druck.de","Berlin","—","auf Anfrage","same-day express"],
+   ["Sprintout — sprintout.de/karten · 030 2355380","Berlin","—","auf Anfrage","Express"],
+   ["mb-druckservice","Berlin","klein","Kleinstauflagen",""],
+   ["Kopieren + Drucken — Kirchstr. 21","Moabit","1","ab 0,45 €/Seite A4","Nachbar"]
+  ],
+  rec:"Copyhouse für 24–48 St. beidseitig — 30 € für 24 Karten = 1,25 €/Karte, Verkauf 7 €."},
+
+ {id:4,t:"Hochzeitseinladungen",sell:"Verkauf ab 6 € / Karte",
+  rows:[
+   ["Die Papierveredler — 030 616 757 24","Berlin","—","auf Anfrage","Heißfolienprägung Gold"],
+   ["dbusiness — dbusiness.de/heissfolienveredlung.php","Berlin","—","auf Anfrage","40 Metall-/Holofolien"],
+   ["Berliner Druckservice — 030 45 80 41 21","Berlin","—","auf Anfrage","Einladungen komplett"],
+   ["Papeterie Berlin","Berlin","—","auf Anfrage","Design + Umsetzung"],
+   ["Marta & Paul — marta-paul.com","Friedrichshain","—","auf Anfrage","Letterpress"]
+  ],
+  rec:"Papierveredler für Goldfolie; Marta & Paul für Letterpress-Optik. Alle Preise müssen angefragt werden."},
+
+ {id:5,t:"Trauerkarten",sell:"Verkauf ab 6 €",
+  rows:[
+   ["R.S.V.P. — rsvp-berlin.de","Berlin","10","10 Karten 8,00 €","schnell, kleine Auflagen"],
+   ["Druckerei Peters","DE","—","auf Anfrage","Spezialist Trauerdrucksachen"],
+   ["Druckportal Berlin","Berlin","—","auf Anfrage",""],
+   ["Berlin-Papier","Berlin","10","83,20–112,20 €","Premium"]
+  ],
+  rec:"R.S.V.P.: 8 € für 10 Karten → 0,80 €/Karte."},
+
+ {id:6,t:"Postkarten & Kunstkarten",sell:"Verkauf ab 5 €",
+  rows:[
+   ["Copyhouse","Berlin","24","24 St. 20–30 €","same/next day"],
+   ["Kopieren + Drucken — Kirchstr. 21","Moabit","1","ab 0,45 €/Seite","Einzelstücke sofort"],
+   ["Heenemann","Berlin","—","auf Anfrage","same-day express"],
+   ["Sprintout","Berlin","—","auf Anfrage","Express"]
+  ],
+  rec:"Kleinmengen über den Nachbarn (Moabit), Auflagen über Copyhouse."},
+
+ {id:7,t:"Taschen & Beutel",sell:"Verkauf ab 22 €",
+  rows:[
+   ["Spreeprint — 030 33001630","Berlin","10","ab 10 Taschen, Preis auf Anfrage","Digitaldruck"],
+   ["Gift Campaign — giftcampaign.de","DE","5–10","Leerware Canvas ab 2,69 € · recycled 5,46 €","nur die Tasche"],
+   ["XSimpress — xsimpress.com","DE","10","auf Anfrage","Canvas 280 g"],
+   ["Kopieren + Drucken","Moabit","1","DTF-Transfer auf Tasche","selbst bedrucken"]
+  ],
+  rec:"Leerware bei Gift Campaign (2,69 €) + DTF beim Nachbarn — kaum Fixkosten. Der Stand in der Arminiusmarkthalle hat gezeigt: Taschen gehen."},
+
+ {id:8,t:"3D-Druck",sell:"Verkauf ab 45 €",
+  rows:[
+   ["3D Druck Berlin — 3ddruckberlin.org/preise","Berlin","1","ab 10,59 € · 5–10 cm 12–23 € · 50 St. ~20 % billiger","Versand am selben Tag"],
+   ["think3ddd — think3ddd.de","Berlin","1","ab 19,90 € Festpreis","Abholung"],
+   ["Brandform — brandform.org","Berlin","—","B2B netto, Rechner",""],
+   ["Kopieren + Drucken","Moabit","1","auf Anfrage","3D-Druck / Lasercutter"]
+  ],
+  rec:"3D Druck Berlin. Bei 45 € Verkauf und 12–23 € Einkauf bleiben 22–33 €."},
+
+ {id:9,t:"Schmuck (Gravur)",sell:"Verkauf ab 65 €",
+  rows:[
+   ["Juwelier Arndt — juwelierarndt.de","Berlin (3 Filialen)","—","Gravur auf Anfrage",""],
+   ["Melanie Mirabel — melaniemirabel.com","Berlin","—","Handarbeit + Nachgravur, Preis anfragen",""],
+   ["Druck+Laser — druck-laser.de/gravur · 030 983 88 007","Berlin","—","Lasergravur, Preis anfragen",""],
+   ["Kreative Lasergravuren — kreative-lasergravuren.de","DE","—","Ring-Gravur mit Staffelpreisen",""],
+   ["Benchmark","Berlin","—","einfache Lasergravur 5–25 €/Stück","bei 20 gleichen billiger"]
+  ],
+  rec:"Der Kunde bringt den Anhänger/die Kette oder wir kaufen ein — die Gravur ist der Wert: 5–25 € Einkauf, Verkauf ab 65 €. Für den Start: ein Berliner Anbieter per Anruf, Preis für 1 Gravur und für 20.",
+  note:"Hier steht noch keine konkrete Zahl, weil keiner der Berliner Anbieter Gravurpreise veröffentlicht. Der nächste Schritt ist ein Anruf (Druck+Laser, 030 983 88 007) mit der Frage: „Was kostet eine Lasergravur auf einem Edelstahl-Anhänger, 1 Stück und 20 Stück?“"},
+
+ {id:10,t:"Notizbücher",sell:"Verkauf ab 28 €",
+  rows:[
+   ["Inkyhaus — inkyhaus.de","Berlin","0","Logo-Prägung, Preis anfragen","24–72 h"],
+   ["Veselka — veselka.pro","Berlin","—","auf Anfrage","Notizbuchdruck"],
+   ["Pinguindruck — 030 44324050","Berlin","—","auf Anfrage","Hardcover"],
+   ["Marta & Paul","Berlin","—","auf Anfrage","Handbuchbinderei"]
+  ],
+  rec:"Inkyhaus zuerst — keine Mindestmenge, 24–72 h."},
+
+ {id:11,t:"Leinwand & Poster (Giclée)",sell:"Verkauf ab 60 €",
+  rows:[
+   ["recom art care — Wiebestr. 12, 10553 Moabit · 030 32537082","Moabit","—","FineArt Hahnemühle + Scan/Repro, Preis anfragen","unser Nachbar, Mo–Fr 10–17"],
+   ["Fotolabor Berlin — Pappelallee 7","Prenzlauer Berg","—","Leinwand ab 28 € (20×30 cm mit Rahmen)","1–2 Labortage"],
+   ["XL-digitaldruck — Lenbachstr. 22 · 030 2804 4727","Friedrichshain","—","Giclée Hahnemühle/Canson, handgespannte Leinwand",""],
+   ["Digital Darkroom Berlin — Bergmannstr. 68 · 030 62736188","Kreuzberg","—","Hahnemühle, 24 h nach Zahlung",""],
+   ["FineArtPrintFactory","DE","—","Giclée-Canvas, Preisgruppe 3",""],
+   ["ausdruck-berlin.de","Berlin","—","Hahnemühle A2/A1/A0",""]
+  ],
+  rec:"recom art care in Moabit für Scan + FineArt-Druck (Nachbar, gleiche Straße). Leinwand ab 28 € bei Fotolabor → 60 € Verkauf = 32 € Marge."},
+
+ {id:12,t:"Kerzen & Dekor",sell:"Verkauf ab 26 €",
+  rows:[
+   ["Karmel Berlin — karmel-berlin.de","Berlin","—","handgemachte Kerzen, Preis anfragen",""],
+   ["Spring Sparrow — spring-sparrow.com","DE","—","Hochzeitskerzen nach Wunsch",""],
+   ["Gift Campaign","DE","5","Glas-Duftkerzen 1,41–4,70 € · Untersetzer ab 0,09 €",""],
+   ["meinedruckerei.berlin","Berlin","1","Kork-Untersetzer",""],
+   ["Axon Profil","Berlin","—","Bierdeckel ab 0,06 €",""],
+   ["Glastrix — glastrix.com/de/ceramic","Berlin","—","UV-Druck auf Keramik/Teller",""]
+  ],
+  rec:"Gift Campaign: Deko-Rohware ab 1,41 €, dann selbst gestalten."},
+
+ {id:13,t:"Lesezeichen",sell:"Verkauf ab 12 €",
+  rows:[
+   ["KATAAB — kataab.de","Berlin","—","Leder mit Gravur, handgemacht, Preis anfragen",""],
+   ["Druck+Laser / rotec Berlin","Berlin","—","Messing lasern, Preis anfragen",""],
+   ["Benchmark (Retail)","Berlin","—","Fundamental.Berlin 15,90 € · Herr PONG 9,50 €","Marktpreis"]
+  ],
+  rec:"Ein Lesezeichen kostet in Berlin 9,50–15,90 € im Verkauf — wir können bei 12 € mit."},
+
+ {id:14,t:"Geburt & Baby",sell:"Verkauf ab 9 €",
+  rows:[
+   ["LetterpressBerlin — letterpressberlin.com/baby","Berlin","10","ab 4,00 €/Karte","Buchdruck"],
+   ["Entdeckerkiste Berlin","Berlin","10","personalisierte Karten, Preis anfragen",""],
+   ["Berliner Druckservice / Papeterie Berlin","Berlin","—","auf Anfrage",""]
+  ],
+  rec:"LetterpressBerlin ab 4 €/Karte → 9 € Verkauf."},
+
+ {id:15,t:"Kalender",sell:"Verkauf ab 26 €",
+  rows:[
+   ["WIRmachenDRUCK — wir-machen-druck.de","DE","—","Tisch-/Wochenkalender, Rechner","Preis online berechnen"],
+   ["Pinguindruck — pinguindruck.de","Berlin","—","auf Anfrage",""],
+   ["Copyhouse","Berlin","—","auf Anfrage",""],
+   ["Flyeralarm","Würzburg","—","Rechner online",""]
+  ],
+  rec:"WIRmachenDRUCK und Flyeralarm haben Preisrechner — dort die Auflage 25 Stück durchrechnen."},
+
+ {id:16,t:"Firmengeschenke",sell:"Preis auf Anfrage",
+  rows:[
+   ["UNICUM Werbeartikel — unicum-werbeartikel.de","Berlin","10","auf Anfrage",""],
+   ["Gift Campaign","DE","5–10","ab 0,31 €",""],
+   ["Inkyhaus","Berlin","0","24–72 h",""],
+   ["Lautus — lautus-shop.de","DE","—","auf Anfrage",""]
+  ],
+  rec:"Erst wenn ein Kunde fragt — Firmengeschenke sind immer Einzelanfertigung mit Angebot."}
+];
+
+
+const grid=document.getElementById('grid'), detail=document.getElementById('detail');
+const img=d=>'https://alin-art.com/ideen/'+String(d.id).padStart(2,'0')+'.webp';
+function drawGrid(){
+  detail.style.display='none'; grid.style.display='grid';
+  grid.innerHTML='';
+  DATA.forEach(d=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML='<img loading="lazy" src="'+img(d)+'" alt="'+d.t+'"><div class="body"><span class="num">'+String(d.id).padStart(2,'0')+'</span><h4>'+d.t+'</h4><span class="p">'+d.sell.replace('Verkauf ','').replace('Verkauf','')+'</span></div>';
+    c.onclick=()=>show(d);
+    grid.appendChild(c);
+  });
+  window.scrollTo(0,0);
+  history.replaceState(null,'','#');
+}
+function show(d){
+  cur=d;
+  grid.style.display='none'; detail.style.display='block';
+  let h='<button class="back" onclick="drawGrid()">← alle Ideen</button>';
+  h+='<div class="hero-sm"><img src="'+img(d)+'" alt="'+d.t+'"><div><h2>'+d.t+'</h2><p class="sell">'+d.sell+'</p></div></div>';
+  h+='<h3>Anbieter in Berlin</h3><table><tr><th>Anbieter</th><th>Ort</th><th>MOQ</th><th>Preis</th><th>Notiz</th></tr>';
+  d.rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="price">'+r[3]+'</td><td>'+r[4]+'</td></tr>'});
+  h+='</table>';
+  h+='<div class="rec"><strong>Empfehlung:</strong> '+d.rec+'</div>';
+  if(d.note) h+='<p class="note">'+d.note+'</p>';
+  detail.innerHTML=h;
+  window.scrollTo(0,0);
+  history.replaceState(null,'','#'+d.id);
+}
+drawGrid();
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#(\d+)$/); if(m){const d=DATA.find(x=>x.id==+m[1]); if(d) show(d);} else drawGrid();});
+</script>
+</body>
+</html>
