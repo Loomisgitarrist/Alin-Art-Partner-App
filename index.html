@@ -3,58 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alin Art — Produktionspartner Berlin</title>
+<title>Alin Art — Plan, Aufgaben und Produktionspartner</title>
 <style>
   :root{--bg:#faf7f0;--card:#fffdf8;--ink:#1a1611;--muted:#6d6558;--gold:#8a6d3b;--line:rgba(138,109,59,.28)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
-  header{padding:26px 22px 16px;border-bottom:1px solid var(--line)}
-  header h1{margin:0 0 4px;font-size:1.5rem;letter-spacing:.01em}
-  header p{margin:0;color:var(--muted);font-size:.92rem}
-  
-  @media (max-width:760px){.wrap{grid-template-columns:1fr}}
-  nav{border-right:1px solid var(--line);padding:12px 10px;overflow:auto}
-  @media (max-width:760px){nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto}}
-  nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
-  @media (max-width:760px){nav button{white-space:nowrap;width:auto}}
-  nav button:hover{background:rgba(138,109,59,.08)}
-  nav button.active{background:rgba(138,109,59,.16);font-weight:700}
-  nav button .n{color:var(--gold);font-size:.8rem;margin-right:7px}
-  main{padding:22px 26px 60px;max-width:900px}
-  h2{margin:0 0 2px;font-size:1.45rem}
-  .sell{color:var(--gold);font-size:1rem;margin:0 0 16px}
-  h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:26px 0 8px;font-weight:600}
-  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{padding:22px 22px 0;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 2px;font-size:1.45rem}
+  header p.sub{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+  .tabs{display:flex;gap:4px;overflow-x:auto}
+  .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-size:.95rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .tabs button.active{color:var(--ink);border-bottom-color:var(--gold);font-weight:700}
+  .pane{display:none;padding:24px 26px 70px;max-width:980px}
+  .pane.on{display:block}
+  h2{margin:0 0 4px;font-size:1.4rem}
+  h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:28px 0 8px;font-weight:600}
+  .lead{color:var(--muted);margin:0 0 18px}
+  ul,ol{margin:0 0 14px;padding-left:20px}
+  li{margin-bottom:7px}
+  .box{border-left:3px solid var(--gold);background:rgba(138,109,59,.07);padding:12px 15px;margin:16px 0;font-size:.95rem}
+  table{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:10px}
   td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-  .price{white-space:nowrap;font-weight:700}
-  a{color:var(--gold)}
-  .rec{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(138,109,59,.07);font-size:.95rem}
-  .note{margin-top:8px;color:var(--muted);font-size:.86rem}
-
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding:26px}
+  .step{display:flex;gap:12px;margin-bottom:14px}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  .step h4{margin:2px 0 3px;font-size:1rem}
+  .step p{margin:0;color:var(--muted);font-size:.92rem}
+  .who{margin-top:26px}
+  .who h3{margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
   .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,22,17,.10)}
   .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#efe7d8}
   .card .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .card .num{font-family:var(--serif);font-size:.8rem;color:var(--gold)}
+  .card .num{font-size:.8rem;color:var(--gold)}
   .card h4{margin:0;font-size:1.02rem;line-height:1.25}
   .card .p{margin-top:auto;font-weight:800;font-size:1.02rem;color:#15100a}
-  .detail{display:none;padding:22px 26px 60px;max-width:960px}
+  .detail{display:none}
   .back{display:inline-block;margin-bottom:14px;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font:inherit;cursor:pointer}
   .hero-sm{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}
   .hero-sm img{width:150px;border-radius:10px;aspect-ratio:4/5;object-fit:cover}
   @media (max-width:600px){.hero-sm{flex-direction:column}.hero-sm img{width:100%;max-width:220px}}
+  .price{white-space:nowrap;font-weight:700}
+  .rec{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(138,109,59,.07);font-size:.95rem}
+  .note{margin-top:8px;color:var(--muted);font-size:.86rem}
+  .pill{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--muted);margin-right:6px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Produktionspartner Berlin</h1>
-  <p>Alin Art — was wir wo machen lassen und was es kostet · Stand 28.12.2026 · Preise wie veröffentlicht, inkl. MwSt. sofern nicht anders vermerkt</p>
+  <h1>Alin Art — Arbeitsmappe</h1>
+  <p class="sub">Plan · Aufgaben · Produktionspartner Berlin · Content · Chancen mit digitaler Kunst — Stand 28.12.2026</p>
+  <div class="tabs" id="tabs">
+    <button data-tab="plan" class="active">Plan</button>
+    <button data-tab="todo">Was ihr tun müsst</button>
+    <button data-tab="ideas">Ideen &amp; Partner</button>
+    <button data-tab="content">Content</button>
+    <button data-tab="chances">Digitale Kunst &amp; Chancen</button>
+  </div>
 </header>
-<div id="grid" class="grid"></div>
-<div id="detail" class="detail"></div>
+
+<!-- ================= PLAN ================= -->
+<section class="pane on" id="pane-plan">
+  <h2>30-Tage-Plan — Alaleh</h2>
+  <p class="lead">Ziel: 3 echte Anfragen, 1 bezahlter Auftrag. Alles andere ist Nebensache.</p>
+
+  <div class="box">
+    <strong>Stand heute:</strong> alin-art.com ist live. 17 Ideen-Karten mit Preisen (von Alaleh bestätigt), Anfrage-Formular mit Vorbelegung, deutsche Rechtstexte, WhatsApp-Vorschaubild, Kauf-Buttons mit Alalehs PayPal.<br>
+    <strong>Was fehlt:</strong> echte Werke in der Galerie, Besucher auf der Seite, der erste Verkauf.
+  </div>
+
+  <h3>Woche 1 — echt machen</h3>
+  <ol>
+    <li>Preisliste bestätigen — <em>erledigt</em>.</li>
+    <li>6–8 Originale auswählen, die sie wirklich verkauft: Foto, Titel, Größe, Technik, Preis.</li>
+    <li>Einmal den PayPal-Link mit 1 € testen — das Geld muss bei Alaleh ankommen.</li>
+  </ol>
+  <h3>Woche 2 — Anfragen holen</h3>
+  <ol start="4">
+    <li>Ein Post in <strong>@iranian_berlin</strong> (15.510 Mitglieder): Alaleh, drei Bilder, Preis „ab", Link auf alin-art.com.</li>
+    <li>Instagram: Bio-Link auf alin-art.com, ein Karussell mit 4 Ideen-Karten.</li>
+    <li>Kontaktformular einmal selbst abschicken — prüfen, dass die Mail wirklich ankommt.</li>
+  </ol>
+  <h3>Woche 3 — Aufträge aktiv suchen</h3>
+  <ol start="7">
+    <li>Hochzeitsportale anschreiben: sofrehaghd.de, thepersianwedding.com, Neginova.</li>
+    <li>Orte, wo persische Kundschaft schon ist: Q Gallery Berlin, Hedayat (Kantstr. 76), Hafis-Institut.</li>
+    <li>Preis-Baukasten für Aufträge: Name 25 €, Vers 45 €, Hochzeitskarte ab 6 €/Stück, Leinwand ab 60 €.</li>
+  </ol>
+  <h3>Woche 4 — Markt + Zahlen</h3>
+  <ol start="10">
+    <li>Berlin Art Market Museum Island (wöchentlich) — Standplatz anfragen. Der Stand in der Arminiusmarkthalle hat gezeigt: es funktioniert.</li>
+    <li>Zahlen lesen: Anfragen, Aufträge, Euro. Danach den nächsten Monat planen.</li>
+  </ol>
+
+  <div class="box"><strong>Nicht in diesem Monat:</strong> Haniye (erst wenn Loomis es sagt) · T-Shirt-Auflagen, 3D-Druck, Schmuck, Kerzen als Lagerware (das sind Ideen für Bestellungen, kein Vorrat) · keine neuen Seiten, keine neuen Tools.</div>
+</section>
+
+<!-- ================= TODO ================= -->
+<section class="pane" id="pane-todo">
+  <h2>Was ihr tun müsst — in dieser Reihenfolge</h2>
+  <p class="lead">Von oben nach unten. Was oben steht, bringt zuerst Geld.</p>
+
+  <div class="who">
+    <h3>Alaleh</h3>
+    <div class="step"><div class="n">1</div><div><h4>6–8 Werke aussuchen, die sie verkauft</h4><p>Foto mit dem Handy im Tageslicht, frontal. Dazu: Titel, Größe in cm, Technik (Tusche / Gold / Acryl), Preis. Das kommt in die Galerie mit „Jetzt kaufen".</p></div></div>
+    <div class="step"><div class="n">2</div><div><h4>Gute Fotos der besten 3 Werke</h4><p>Für Drucke und Kalender. Wenn sie keine guten Fotos hat: Scan bei recom art care, Wiebestr. 12 (Moabit, Nachbar), 030 32537082 — Termin machen.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h4>Instagram-Bio-Link auf alin-art.com</h4><p>Der Link ist der einzige Weg von Instagram zu den Preisen. Er muss in der Bio stehen.</p></div></div>
+    <div class="step"><div class="n">4</div><div><h4>2–3 Beiträge pro Woche</h4><p>Als Karussell oder Reel: Entstehung, fertiges Werk, Auftrag, Stimmen von Kunden. Die Texte schreibe ich — Alaleh muss nur fotografieren/filmen und auswählen.</p></div></div>
+    <div class="step"><div class="n">5</div><div><h4>Auf Anfragen innerhalb von 24 Stunden antworten</h4><p>Die Antwortentwürfe kommen von mir. Wer zwei Tage wartet, ist den Auftrag los.</p></div></div>
+    <div class="step"><div class="n">6</div><div><h4>Terms für den Marktstand</h4><p>Berlin Art Market Museum Island — anfragen, wann ein Platz frei ist. Für den Stand: 6–8 fertige Werke, Karten, ein QR-Code auf alin-art.com, beide PayPal-Links.</p></div></div>
+  </div>
+
+  <div class="who">
+    <h3>Haniye</h3>
+    <div class="step"><div class="n">1</div><div><h4>Ihr PayPal-Link</h4><p>Ohne den kann ihre Seite nicht verkaufen. Einmal „paypal.me/…" von ihr — dann ist alles bereit.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h4>6–8 Werke mit Foto, Titel, Größe, Technik, Preis</h4><p>Gleiche Liste wie bei Alaleh.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h4>Ihre Preise bestätigen</h4><p>Die Seite bekommt dieselbe Ordnung wie alin-art.com — Voraussetzung ist, dass die Preise stimmen.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= IDEAS ================= -->
+<section class="pane" id="pane-ideas">
+  <div id="grid" class="grid"></div>
+  <div id="detail" class="detail"></div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<section class="pane" id="pane-content">
+  <h2>Content — was wir zeigen wollen</h2>
+  <p class="lead">Die Arbeit ist gut. Niemand kauft sie, wenn niemand sie sieht.</p>
+
+  <h3>Warum Content wichtig ist</h3>
+  <p>Die Website ist der Laden. Instagram und Telegram sind das Schaufenster. Ohne regelmäßige Beiträge kommt kein Besucher in den Laden — 458 Follower holen von allein niemanden ab. Ein guter Beitrag pro Woche bringt mehr als zehn stille Wochen.</p>
+
+  <h3>Was in einen Beitrag gehört</h3>
+  <ul>
+    <li><strong>Die Arbeit in groß</strong> — das Bild ist der Text. Keine Collagen, keine Filter.</li>
+    <li><strong>Die Geschichte in 2–3 Sätzen</strong> — für wen, welcher Vers, welcher Anlass.</li>
+    <li><strong>Ein Preis oder „ab …"</strong> — ohne Zahl fragen die Leute nicht.</li>
+    <li><strong>Ein Weg zum Kaufen</strong> — „Link in der Bio" oder der Name der Seite.</li>
+  </ul>
+
+  <h3>Formate, die funktionieren</h3>
+  <table>
+    <tr><th>Format</th><th>Was es zeigt</th><th>Warum</th></tr>
+    <tr><td>Die Entstehung (Reel, 15–30 s)</td><td>Stift, Tinte, Gold — von leerem Papier zum Werk</td><td>Das ist der Beweis, dass ein Mensch es gemacht hat</td></tr>
+    <tr><td>Karussell „Was wir gestalten"</td><td>4 der 17 Ideen-Karten mit Preis</td><td>Zeigt die Bandbreite, man kann sich einen Namen vorstellen</td></tr>
+    <tr><td>Vorher / Nachher der Anfrage</td><td>Wunschtext → fertige Kalligrafie</td><td>Beweist, dass Auftragsarbeiten gehen</td></tr>
+    <tr><td>Kundenstimme</td><td>Foto + ein Satz vom Kunden</td><td>Social Proof; das überzeugt mehr als jede Beschreibung</td></tr>
+    <tr><td>Frage an die Community</td><td>„Welcher Name?" / „Welcher Vers?"</td><td>Bindung und Reichweite</td></tr>
+  </table>
+
+  <div class="box"><strong>Nicht schüchtern mit digitaler Kunst.</strong> Die Handschrift bleibt echt — aber ein Werk kann außerdem als Datei existieren. Der Scan (oder das gute Foto) ist die Grundlage für Drucke, Kalender, Karten und digitale Downloads. Das ist kein Ersatz für die Kunst, sondern ein zweites Standbein.</div>
+</section>
+
+<!-- ================= CHANCES ================= -->
+<section class="pane" id="pane-chances">
+  <h2>Digitale Kunst — was realistisch ist</h2>
+  <p class="lead">Ehrliche Zahlen. Schätzungen, keine Messungen — wir haben noch nichts verkauft.</p>
+
+  <h3>Die Wege und ihre Chancen</h3>
+  <table>
+    <tr><th>Weg</th><th>Preis</th><th>Was es braucht</th><th>Chance in 30 Tagen*</th></tr>
+    <tr><td>Auftragsarbeit (Name, Vers)</td><td>25–120 €</td><td>ein Post mit Bildern + Link</td><td><strong>mittel</strong> — 2–3 Anfragen bei 15.510 Lesern ist realistisch</td></tr>
+    <tr><td>Original verkaufen</td><td>60–300 €</td><td>Stand oder Galerie-Gespräch</td><td><strong>mittel</strong></td></tr>
+    <tr><td>Giclée-Druck (limitierte Auflage)</td><td>40–80 €</td><td>Scan + Druck in Moabit (ab ~10–28 €)</td><td><strong>niedrig–mittel</strong></td></tr>
+    <tr><td>Digitaler Download (PNG/PDF)</td><td>5–15 €</td><td>Datei + Link zum Bezahlen</td><td><strong>niedrig</strong> — aber fast 100 % Marge</td></tr>
+    <tr><td>T-Shirts, Tassen, Objekte</td><td>22–65 €</td><td>Bestellung beim Partner</td><td><strong>niedrig</strong> — nur bei konkreter Nachfrage</td></tr>
+  </table>
+  <p class="note">*Schätzung auf Basis der Reichweite (458 + 163 Follower, 15.510 im Telegram-Kanal) und der Berliner Marktzahlen. Keine Garantie.</p>
+
+  <h3>Warum digitale Kunst selten Geld bringt — und wann doch</h3>
+  <ul>
+    <li><strong>Sie ist leicht zu kopieren.</strong> Deshalb ist der Preis niedrig (5–15 €) und die Marge fast vollständig.</li>
+    <li><strong>Sie braucht einen Shop.</strong> Ohne Bezahlknopf passiert nichts. Für den Start reicht ein PayPal-Link und eine Datei per Mail.</li>
+    <li><strong>Sie braucht Reichweite.</strong> Bei 458 Followern sind 0–3 Verkäufe im Monat realistisch — das ist normal, kein Fehler.</li>
+    <li><strong>Sie ist ein Zusatz, kein Ersatz.</strong> Der Auftrag (25–120 €) bleibt der Weg, der am schnellsten Geld bringt.</li>
+  </ul>
+
+  <h3>Was es sofort möglich macht</h3>
+  <ol>
+    <li>Von 3–5 Werken gute Fotos/Scans haben.</li>
+    <li>Eine Datei-Download-Seite auf alin-art.com: „Digitaler Download — Name nach Wahl" mit PayPal-Link.</li>
+    <li>Ein Post: „Auch als Datei — sofort zum Ausdrucken."</li>
+    <li>Nach 30 Tagen die Zahlen ansehen und entscheiden.</li>
+  </ol>
+
+  <div class="box"><strong>Ehrliche Einschätzung:</strong> Digitale Kunst wird in diesem Monat wahrscheinlich nichts oder sehr wenig einbringen. Sie ist trotzdem wichtig — sie kostet fast nichts, sie braucht kein Lager, und sie ist der einfachste Weg, aus einem Werk mehrere Verkäufe zu machen.</div>
+</section>
+
 <script>
 const DATA = [
  {id:1,t:"T-Shirts & Hoodies",sell:"Verkauf ab 39 €",
@@ -212,8 +350,8 @@ const DATA = [
   ],
   rec:"Erst wenn ein Kunde fragt — Firmengeschenke sind immer Einzelanfertigung mit Angebot."}
 ];
-
-
+</script>
+<script>
 const grid=document.getElementById('grid'), detail=document.getElementById('detail');
 const img=d=>'https://alin-art.com/ideen/'+String(d.id).padStart(2,'0')+'.webp';
 function drawGrid(){
@@ -225,14 +363,11 @@ function drawGrid(){
     c.onclick=()=>show(d);
     grid.appendChild(c);
   });
-  window.scrollTo(0,0);
-  history.replaceState(null,'','#');
 }
 function show(d){
-  cur=d;
   grid.style.display='none'; detail.style.display='block';
   let h='<button class="back" onclick="drawGrid()">← alle Ideen</button>';
-  h+='<div class="hero-sm"><img src="'+img(d)+'" alt="'+d.t+'"><div><h2>'+d.t+'</h2><p class="sell">'+d.sell+'</p></div></div>';
+  h+='<div class="hero-sm"><img src="'+img(d)+'" alt="'+d.t+'"><div><h2>'+d.t+'</h2><p class="lead">'+d.sell+'</p></div></div>';
   h+='<h3>Anbieter in Berlin</h3><table><tr><th>Anbieter</th><th>Ort</th><th>MOQ</th><th>Preis</th><th>Notiz</th></tr>';
   d.rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="price">'+r[3]+'</td><td>'+r[4]+'</td></tr>'});
   h+='</table>';
@@ -240,10 +375,17 @@ function show(d){
   if(d.note) h+='<p class="note">'+d.note+'</p>';
   detail.innerHTML=h;
   window.scrollTo(0,0);
-  history.replaceState(null,'','#'+d.id);
 }
+document.querySelectorAll('#tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+    document.getElementById('pane-'+b.dataset.tab).classList.add('on');
+    window.scrollTo(0,0);
+  };
+});
 drawGrid();
-window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#(\d+)$/); if(m){const d=DATA.find(x=>x.id==+m[1]); if(d) show(d);} else drawGrid();});
 </script>
 </body>
 </html>
