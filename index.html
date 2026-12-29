@@ -89,7 +89,7 @@
   .lang-switch span{opacity:.4}
   header{position:relative}
 
-  #force-refresh{position:fixed;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid rgba(23,22,20,.14);color:#171614;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 2px 5px rgba(0,0,0,.18);}
+  #force-refresh{position:fixed;left:12px;bottom:12px;width:32px;height:32px;opacity:.75;padding:0;border-radius:50%;background:#fff;border:1px solid rgba(23,22,20,.14);color:#171614;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 2px 5px rgba(0,0,0,.18);}
   #force-refresh.is-loading svg{animation:fr-spin .9s linear infinite;}
   @keyframes fr-spin{to{transform:rotate(360deg);}}
 </style>
@@ -670,7 +670,7 @@ document.querySelectorAll('table').forEach(function(t){
 
 
     <button id="force-refresh" type="button" aria-label="Neu laden" title="Neu laden">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <script>
     (function(){
