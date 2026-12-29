@@ -88,6 +88,10 @@
   .lang-switch button.active{opacity:1;font-weight:700;color:#15100a;text-decoration:underline;text-underline-offset:3px}
   .lang-switch span{opacity:.4}
   header{position:relative}
+
+  #force-refresh{position:fixed;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid rgba(23,22,20,.14);color:#171614;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 2px 5px rgba(0,0,0,.18);}
+  #force-refresh.is-loading svg{animation:fr-spin .9s linear infinite;}
+  @keyframes fr-spin{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
@@ -663,6 +667,30 @@ document.querySelectorAll('table').forEach(function(t){
   });
 })();
 </script>
+
+
+    <button id="force-refresh" type="button" aria-label="Neu laden" title="Neu laden">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <script>
+    (function(){
+      var b = document.getElementById('force-refresh');
+      if (!b) return;
+      b.addEventListener('click', function(){
+        b.disabled = true; b.classList.add('is-loading');
+        function reload(){
+          var u = location.href.replace(/[?&]v=\d+/, '');
+          u += (u.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now();
+          location.replace(u);
+        }
+        var jobs = [];
+        try { if ('caches' in window) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); } catch(e){}
+        try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); } catch(e){}
+        Promise.all(jobs).then(reload, reload);
+        setTimeout(reload, 900);
+      });
+    })();
+    </script>
 
 </body>
 </html>
